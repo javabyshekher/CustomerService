@@ -18,6 +18,10 @@ spring:
 #      format_sql: true
 #    hibernate:
 #      ddl-auto: update
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
 server:
   port: 8083
 
@@ -29,5 +33,6 @@ resilience4j:
         failure-rate-threshold: 50
         wait-duration-in-open-state: 10000
         permitted-number-of-calls-in-half-open-state: 2
+
 
 

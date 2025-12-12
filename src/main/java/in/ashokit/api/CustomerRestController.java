@@ -7,6 +7,7 @@ import in.ashokit.model.CustomerProfile;
 import in.ashokit.model.LoginRequest;
 import in.ashokit.model.PlanData;
 import in.ashokit.service.CustomerService;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.ParameterizedTypeReference;
@@ -75,7 +76,7 @@ public class CustomerRestController {
         BeanUtils.copyProperties(customerEntity, customerProfile);
 
         // calling PlanService using FeignClient
-        PlanData planData = pfc.fetchPlanData(customerProfile.getPlanId());
+        PlanData planData = fetchPlanData(customerProfile.getPlanId());
         BeanUtils.copyProperties(planData, customerProfile);
 
         // calling FriendService using FeignClient
@@ -83,6 +84,10 @@ public class CustomerRestController {
         customerProfile.setFriendsContactNumbers(friendsContacts);
 
         return ResponseEntity.ok(customerProfile);
+    }
+
+    public PlanData fetchPlanData(String planId) {
+        return pfc.fetchPlanData(planId);
     }
 
 }
